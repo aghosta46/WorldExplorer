@@ -1,0 +1,41 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.filters__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 200px;
+}
+.filters label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.filters input,
+.filters select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #b8bfca;
+  border-radius: 6px;
+  font: inherit;
+}
+.filters input:focus-visible,
+.filters select:focus-visible,
+.filters__reset:focus-visible {
+  outline: 3px solid #1a7fc1;
+  outline-offset: 1px;
+}
+.filters__reset {
+  padding: 0.55rem 1rem;
+  border: 1px solid #b8bfca;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.filters__reset:hover {
+  background: #eef1f5;
+}
