@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { REST_COUNTRIES_BASE_URL } from '../api/countries.js'
 
-const URL_PAYS = 'https://restcountries.conventus.de/v3.1/all?fields=cca3,name,translations,region,flags'
+const URL_PAYS = `${REST_COUNTRIES_BASE_URL}/all?fields=cca3,name,translations,region,flags`
 
 export default function usePaysDuCarnet(actif) {
   const [resultat, setResultat] = useState(null)

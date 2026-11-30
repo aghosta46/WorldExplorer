@@ -1,8 +1,8 @@
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
 import Accueil from './pages/Accueil.jsx'
+import Explorer from './pages/Explorer.jsx'
 import FichePays from './pages/FichePays.jsx'
-import ListePays from './pages/ListePays.jsx'
 import PageIntrouvable from './pages/PageIntrouvable.jsx'
 import PaysVisites from './pages/PaysVisites.jsx'
 
@@ -13,7 +13,7 @@ export default function App({ visites, Compteur, Grille }) {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Accueil nombreVisites={codesVisites?.length} Compteur={Compteur} />} />
-        <Route path="pays" element={<ListePays />} />
+        <Route path="pays" element={<Explorer />} />
         <Route path="pays/:code" element={<FichePays />} />
         <Route
           path="visites"

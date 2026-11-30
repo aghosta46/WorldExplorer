@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { formatPopulation, getDisplayName, regionLabel } from "../utils/country";
 import "./CountryCard.css";
 

@@ -10,11 +10,12 @@ export default function Explorer() {
   const { data, loading, error } = useFetch(ALL_COUNTRIES_URL);
   const [search, setSearch] = useState("");
   const [region, setRegion] = useState("");
+  const catalogueInvalide = !loading && !error && !Array.isArray(data);
 
   // Liste triée A→Z, calculée une seule fois après le chargement
   const countries = useMemo(
     () =>
-      data
+      Array.isArray(data)
         ? [...data].sort((a, b) =>
             getDisplayName(a).localeCompare(getDisplayName(b), "fr")
           )
@@ -61,7 +62,14 @@ export default function Explorer() {
         </p>
       )}
 
-      {!loading && !error && (
+      {catalogueInvalide && (
+        <p role="alert" className="explorer__error">
+          Le service des pays n’a pas renvoyé de liste valide. Rechargez la page
+          pour réessayer.
+        </p>
+      )}
+
+      {!loading && !error && !catalogueInvalide && (
         <>
           <p className="explorer__count" aria-live="polite">
             {results.length} pays trouvé{results.length > 1 ? "s" : ""}
