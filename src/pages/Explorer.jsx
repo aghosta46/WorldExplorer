@@ -4,9 +4,10 @@ import { ALL_COUNTRIES_URL } from "../api/countries";
 import { getDisplayName, normalize } from "../utils/country";
 import SearchFilters from "../components/SearchFilters";
 import CountryGrid from "../components/CountryGrid";
+import BoutonVisite from "../components/BoutonVisite.jsx";
 import "./Explorer.css";
 
-export default function Explorer() {
+export default function Explorer({ codesVisites = [], basculerVisite }) {
   const { data, loading, error } = useFetch(ALL_COUNTRIES_URL);
   const [search, setSearch] = useState("");
   const [region, setRegion] = useState("");
@@ -76,6 +77,12 @@ export default function Explorer() {
           </p>
           <CountryGrid
             countries={results}
+            renderAction={basculerVisite ? ({ cca3 }) => (
+              <BoutonVisite
+                estVisite={codesVisites.includes(cca3)}
+                onClick={() => basculerVisite(cca3)}
+              />
+            ) : undefined}
             emptyMessage="Aucun pays ne correspond à votre recherche."
           />
         </>
