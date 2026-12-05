@@ -25,6 +25,8 @@ Le catalogue, les fiches et le carnet utilisent le [miroir REST Countries v3.1](
 
 ## Version en ligne
 
-Le lien public sera ajouté après le déploiement. La configuration Vercel redirige les liens directs, comme `/pays/JPN`, vers l’application.
+[Ouvrir WorldExplorer](https://worldexplorer-pi.vercel.app/) · [Voir la fiche du Japon](https://worldexplorer-pi.vercel.app/pays/JPN)
+
+La version publique utilise le build Vite de la branche `main`. Les URLs des fiches s’ouvrent directement et restent accessibles après rechargement grâce à la réécriture configurée dans `vercel.json`.
 
 [Fiche de lancement](docs/fiche-lancement.md) · [Maquettes](docs/maquettes/)
