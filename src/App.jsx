@@ -3,7 +3,7 @@ import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
 import Accueil from './pages/Accueil.jsx'
 import FichePays from './pages/FichePays.jsx'
-import ListePays from './pages/ListePays.jsx'
+import Explorer from './pages/Explorer.jsx'
 import PageIntrouvable from './pages/PageIntrouvable.jsx'
 import PaysVisites from './pages/PaysVisites.jsx'
 import useVisites from './hooks/useVisites.js'
@@ -24,7 +24,7 @@ export default function App() {
 
         <Route
           path="pays"
-          element={<ListePays />}
+          element={<Explorer codesVisites={codesVisites} basculerVisite={visites.basculerVisite} />}
         />
 
         <Route
