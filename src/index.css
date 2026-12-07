@@ -1,21 +1,27 @@
-a,
-button {
-  -webkit-tap-highlight-color: transparent;
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172e2a;
+  background: #f7f5ed;
+  --papier: #f7f5ed;
+  --surface: #fffdf8;
+  --encre: #172e2a;
+  --texte-secondaire: #4a6059;
+  --vert: #164b40;
+  --vert-fonce: #103c33;
+  --vert-clair: #e4eee6;
+  --bordure: #d7dfd4;
+  --ambre: #f0bf74;
+  --ombre: 0 12px 30px rgb(23 46 42 / 7%);
+  --titre: Georgia, 'Times New Roman', serif;
 }
 
-:root {
-  --ivoire: #f8f5ee;
-  --bleu-nuit: #10263b;
-  --bleu-ocean: #006780;
-  --bleu-clair: #cbeaf3;
-  --bordure: #b7cbd5;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  color: var(--bleu-nuit);
-  background-color: var(--ivoire);
+  line-height: 1.5;
 }
 
 #root {
@@ -24,23 +30,28 @@ body {
   flex-direction: column;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #22735f;
+  outline-offset: 3px;
+}
+
 .site-header,
 .site-content,
 .site-footer {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 72rem;
+  width: min(100% - clamp(2rem, 8vw, 8rem), 76rem);
   margin-inline: auto;
-  padding: 0 1.25rem;
 }
 
 .site-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.25rem;
-  padding-block: 1rem;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.95rem;
+  min-height: 5rem;
 }
 
 .site-brand,
@@ -52,100 +63,104 @@ body {
 .site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.5rem;
-  font-weight: 750;
+  gap: 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 760;
+  letter-spacing: -0.055em;
+}
+
+.site-brand img {
+  box-sizing: content-box;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0.55rem;
+  border-radius: 0.75rem;
+  background: var(--vert-clair);
 }
 
 .site-nav {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.2rem;
 }
 
 .site-nav a {
-  padding-block: 0.5rem;
-  border-bottom: 0.2rem solid transparent;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 100vw;
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 
-.site-nav a[aria-current='page'] {
-  color: var(--bleu-ocean);
-  border-bottom-color: currentColor;
-  font-weight: 700;
-}
-
+.site-nav a[aria-current='page'],
 .site-nav a:hover {
-  text-decoration: underline;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--bleu-ocean);
-  outline-offset: 3px;
+  background: var(--vert-clair);
+  color: var(--vert-fonce);
 }
 
 .site-content {
   flex: 1;
-  padding-block: 1.5rem 2rem;
+  padding-block: 1rem clamp(2.5rem, 6vw, 5rem);
 }
 
 .site-footer {
   border-top: 1px solid var(--bordure);
-  padding-block: 1rem;
+  padding-block: 1.4rem;
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
   text-align: center;
 }
 
 .bouton-principal,
 .bouton-secondaire {
-  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.65em;
   min-height: 2.75rem;
-  padding: 0.65em 1.1em;
+  padding: 0.65em 1.15em;
   border: 1px solid transparent;
-  border-radius: 0.65rem;
+  border-radius: 0.7rem;
   font: inherit;
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .bouton-principal {
-  background-color: var(--bleu-ocean);
+  background: var(--vert);
   color: #fff;
 }
 
 .bouton-principal:hover {
-  background-color: #005369;
+  background: var(--vert-fonce);
 }
 
 .bouton-secondaire {
-  border-color: var(--bleu-ocean);
-  background: transparent;
-  color: var(--bleu-ocean);
-  cursor: pointer;
+  border-color: #b7c8bb;
+  background: var(--surface);
+  color: var(--vert-fonce);
 }
 
 .bouton-secondaire:hover {
-  background-color: var(--bleu-clair);
-}
-
-.site-content:has(.accueil) {
-  padding: 0 0 1.75rem;
+  background: var(--vert-clair);
 }
 
 .accueil-bandeau {
   position: relative;
   isolation: isolate;
-  box-sizing: border-box;
-  min-height: 18rem;
+  min-height: clamp(29rem, 44vw, 36rem);
   display: flex;
   align-items: center;
-  padding: clamp(1.2rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 6vw, 5.25rem);
   overflow: hidden;
-  background-color: var(--bleu-nuit);
+  border-radius: clamp(1.15rem, 3vw, 2rem);
+  background: var(--vert-fonce);
   color: #fff;
 }
 
@@ -160,89 +175,127 @@ button:focus-visible {
 .accueil-bandeau__photo {
   z-index: -2;
   object-fit: cover;
-  object-position: center 54%;
+  object-position: 64% center;
 }
 
 .accueil-bandeau::before {
   z-index: -1;
   content: '';
-  background: linear-gradient(90deg, rgb(8 29 45 / 94%), rgb(8 29 45 / 74%) 42%, transparent 85%);
+  background: linear-gradient(90deg, rgb(9 29 24 / 96%), rgb(9 29 24 / 76%) 36%, rgb(9 29 24 / 15%) 76%);
 }
 
-.accueil-bandeau__texte {
-  max-width: 34rem;
+.accueil-bandeau h1,
+.explorer h1,
+.carnet h1,
+.fiche-pays h1,
+.page-introuvable h1 {
+  margin: 0;
+  font-family: var(--titre);
+  font-weight: 400;
+  letter-spacing: -0.055em;
 }
 
 .accueil-bandeau h1 {
-  max-width: 16ch;
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1.04;
+  font-size: clamp(2.85rem, 6.4vw, 6.05rem);
+  line-height: 0.98;
+}
+
+.accueil-bandeau h1 em {
+  display: block;
+  color: var(--ambre);
+  font-weight: inherit;
 }
 
 .accueil-bandeau p {
-  max-width: 34ch;
-  margin: 0.85rem 0 1.15rem;
-  font-size: clamp(1rem, 2vw, 1.3rem);
+  max-width: 39ch;
+  margin: 1.35rem 0 1.65rem;
+  color: #f3f3e9;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
 }
 
-.accueil-bandeau .bouton-principal,
-.carnet-vide .bouton-principal,
-.page-introuvable .bouton-principal {
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
+.accueil-bandeau .bouton-principal {
+  min-height: 3.25rem;
+  background: var(--ambre);
+  color: #2b261b;
 }
 
-.accueil-bandeau .bouton-principal:focus-visible {
-  outline-color: #fff;
+.accueil-bandeau .bouton-principal:hover {
+  background: #ffd594;
+}
+
+.accueil-bandeau .bouton-principal:focus-visible,
+.apercu-carnet a:focus-visible {
+  outline-color: var(--ambre);
 }
 
 .accueil-apercus {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1rem;
-  padding: 1rem 1.25rem 0;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
 }
 
 .accueil-apercus__carte,
 .apercu-carnet {
-  box-sizing: border-box;
   min-width: 0;
-  border-radius: 0.9rem;
-  background: var(--bleu-clair);
+  padding: clamp(1.3rem, 3vw, 2.2rem);
+  border-radius: 1.4rem;
+}
+
+.accueil-apercus h2 {
+  margin: 0;
+  font-family: var(--titre);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
 }
 
 .accueil-apercus__carte {
-  display: grid;
-  align-items: center;
-  padding: 0.6rem;
+  background: var(--vert-clair);
+}
+
+.accueil-apercus__carte .carte-monde {
+  max-width: 38rem;
+  max-height: 12.5rem;
+  margin: 0.9rem auto 0;
 }
 
 .apercu-carnet {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.65rem;
-  padding: 1.3rem;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--vert-fonce);
+  color: #fffdf8;
 }
 
-.apercu-carnet h2 {
-  margin: 0;
-  font-size: clamp(1.55rem, 3vw, 2.2rem);
+.apercu-carnet svg,
+.apercu-carnet a {
+  color: var(--ambre);
 }
 
-.apercu-carnet a,
 .apercu-carnet svg {
-  color: var(--bleu-ocean);
+  width: 2.15rem;
+  height: 2.15rem;
 }
 
 .apercu-carnet a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 2.75rem;
   font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+
+.apercu-carnet .nombre-visites {
+  color: #e1ece0;
 }
 
 .nombre-visites {
   margin: 0;
-  font-size: 1.15rem;
 }
 
 .carte-monde {
@@ -252,18 +305,18 @@ button:focus-visible {
 }
 
 .carte-monde__zone {
-  fill: #b8dfeb;
-  stroke: var(--ivoire);
-  stroke-width: 0.28;
+  fill: #b1c6b6;
+  stroke: #eef4ea;
+  stroke-width: 0.33;
 }
 
 .carte-monde--accueil .carte-monde__zone {
-  fill: #247e96;
-  stroke: none;
+  fill: #7c9f8c;
+  stroke: #e4eee6;
 }
 
 .carte-monde .est-visitee {
-  fill: var(--bleu-ocean);
+  fill: #216853;
 }
 
 .carte-monde__repere {
@@ -271,31 +324,44 @@ button:focus-visible {
   stroke-width: 0.4;
 }
 
+.explorer h1,
+.carnet h1,
+.fiche-pays h1 {
+  font-size: clamp(2.7rem, 7vw, 5.25rem);
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
 .carnet h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.9rem, 4vw, 3rem);
+  margin-bottom: 1.6rem;
 }
 
 .carnet-bandeau {
   display: grid;
-  grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr);
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  gap: clamp(1rem, 4vw, 4rem);
+  margin-bottom: 1.35rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 1.4rem;
+  background: var(--vert-clair);
 }
 
 .carnet-bandeau .nombre-visites {
-  padding: 1.6rem 0.7rem;
-  border-radius: 0.9rem;
-  background-color: var(--bleu-clair);
-  font-size: clamp(1.25rem, 2.4vw, 2rem);
-  font-weight: 750;
-  text-align: center;
+  color: var(--vert-fonce);
+  font-family: var(--titre);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.carnet-bandeau .carte-monde {
+  max-height: 18rem;
 }
 
 .grille-carnet {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
   padding: 0;
   list-style: none;
@@ -303,61 +369,123 @@ button:focus-visible {
 
 .carte-carnet {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   align-content: start;
-  gap: 0.8rem;
+  gap: 1rem;
   padding: 1rem;
   border: 1px solid var(--bordure);
-  border-radius: 0.9rem;
-  text-align: center;
+  border-radius: 1rem;
+  background: var(--surface);
 }
 
 .carte-carnet__fiche {
   display: grid;
-  justify-items: center;
-  gap: 0.4rem;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
   color: inherit;
   text-decoration: none;
 }
 
 .carte-carnet__fiche:hover h2 {
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .carte-carnet__fiche img {
   display: block;
-  width: min(100%, 11rem);
-  height: 6rem;
+  width: 100%;
+  height: 2.5rem;
   object-fit: contain;
-  object-position: center;
 }
 
 .carte-carnet__fiche h2 {
-  margin: 0 0 0.3rem;
-  font-size: 1.3rem;
+  margin: 0;
+  font-size: 1.15rem;
 }
 
 .carte-carnet__fiche p {
-  display: inline-block;
   margin: 0;
-  padding: 0.2rem 0.65rem;
-  border-radius: 2rem;
-  background-color: var(--bleu-clair);
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
 }
 
 .carnet-vide,
-.carnet-message {
-  padding: clamp(2.5rem, 8vw, 5rem) 1rem;
-  border: 1px solid #8dc6d7;
-  border-radius: 0.9rem;
+.carnet-message,
+.country-grid__empty {
+  padding: clamp(2rem, 7vw, 4rem) 1rem;
+  border: 1px dashed #bbccbc;
+  border-radius: 1.25rem;
+  background: var(--surface);
   text-align: center;
 }
 
 .carnet-vide p,
 .carnet-message p {
-  margin: 0 0 1.45rem;
-  font-size: clamp(1.15rem, 2.6vw, 1.8rem);
+  margin: 0 0 1.25rem;
+  color: var(--texte-secondaire);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.fiche-pays__retour {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.7rem;
+  color: var(--vert-fonce);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.fiche-pays__entete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 17rem);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 4rem);
+  padding: clamp(1.35rem, 5vw, 3.5rem);
+  border-radius: 1.4rem;
+  background: var(--vert-clair);
+}
+
+.fiche-pays__nom-officiel {
+  margin: 0.75rem 0 1rem;
+  color: var(--texte-secondaire);
+}
+
+.fiche-pays__entete img {
+  width: 100%;
+  max-height: 12rem;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgb(23 46 42 / 12%));
+}
+
+.fiche-pays dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1.25rem 0 0;
+}
+
+.fiche-pays dl > div {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.85rem;
+  background: var(--surface);
+}
+
+.fiche-pays dt {
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.fiche-pays dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.05rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .site-content:has(.page-introuvable) {
@@ -368,65 +496,71 @@ button:focus-visible {
 .page-introuvable {
   display: grid;
   justify-items: center;
-  gap: clamp(0.85rem, 3vw, 1.7rem);
-  padding: 2rem 0;
+  gap: 1rem;
+  width: 100%;
+  padding: clamp(2.5rem, 10vw, 7rem) 1rem;
+  border-radius: 1.5rem;
+  background: var(--vert-clair);
   text-align: center;
 }
 
 .page-introuvable h1 {
-  margin: 0;
-  font-size: clamp(5.5rem, 18vw, 12rem);
-  line-height: 0.9;
+  color: var(--vert-fonce);
+  font-size: clamp(6rem, 18vw, 11rem);
+  line-height: 0.8;
 }
 
 .page-introuvable p {
-  margin: 0;
-  font-size: clamp(1.45rem, 4vw, 2.6rem);
-  font-weight: 750;
+  margin: 0.75rem 0;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
 }
 
 @media (max-width: 42rem) {
   .site-header {
-    justify-content: start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
   }
 
   .site-nav {
     width: 100%;
-    justify-content: space-between;
-    gap: 0.25rem;
-    font-size: 0.94rem;
+  }
+
+  .site-nav a {
+    padding-inline: clamp(0.55rem, 2.6vw, 0.9rem);
+  }
+
+  .site-content {
+    padding-top: 0.25rem;
   }
 
   .accueil-bandeau {
-    min-height: 15rem;
+    min-height: 27rem;
+    align-items: flex-end;
   }
 
   .accueil-bandeau::before {
-    background: linear-gradient(90deg, rgb(8 29 45 / 94%), rgb(8 29 45 / 59%) 80%);
+    background: linear-gradient(0deg, rgb(9 29 24 / 97%), rgb(9 29 24 / 83%) 35%, rgb(9 29 24 / 17%) 100%);
   }
 
   .accueil-apercus,
   .carnet-bandeau,
-  .grille-carnet {
+  .fiche-pays__entete {
     grid-template-columns: 1fr;
   }
 
-  .accueil-apercus {
-    padding-inline: 0.75rem;
+  .fiche-pays__entete img {
+    width: min(70%, 11rem);
+    justify-self: start;
   }
 
-  .carnet-bandeau .nombre-visites {
-    padding: 0.65rem;
+  .fiche-pays dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .carte-carnet__fiche {
-    grid-template-columns: minmax(4rem, 6rem) 1fr;
-    align-items: center;
-    gap: 0.85rem;
-    text-align: left;
-  }
-
-  .carte-carnet__fiche img {
-    height: 4rem;
+@media (max-width: 23rem) {
+  .fiche-pays dl {
+    grid-template-columns: 1fr;
   }
 }
