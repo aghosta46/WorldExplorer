@@ -1,12 +1,14 @@
 
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
-import Accueil from './pages/Accueil.jsx'
-import FichePays from './pages/FichePays.jsx'
-import Explorer from './pages/Explorer.jsx'
 import PageIntrouvable from './pages/PageIntrouvable.jsx'
-import PaysVisites from './pages/PaysVisites.jsx'
 import useVisites from './hooks/useVisites.js'
+
+const Accueil = lazy(() => import('./pages/Accueil.jsx'))
+const FichePays = lazy(() => import('./pages/FichePays.jsx'))
+const Explorer = lazy(() => import('./pages/Explorer.jsx'))
+const PaysVisites = lazy(() => import('./pages/PaysVisites.jsx'))
 
 export default function App() {
   const visites = useVisites()
@@ -18,7 +20,7 @@ export default function App() {
         <Route
           index
           element={
-            <Accueil nombreVisites={codesVisites.length} />
+            <Accueil codesVisites={codesVisites} />
           }
         />
 

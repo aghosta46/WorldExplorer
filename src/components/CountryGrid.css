@@ -1,19 +1,17 @@
 .country-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 .country-grid > li {
   display: flex;
+  min-width: 0;
 }
+
 .country-grid > li > * {
   flex: 1;
-}
-.country-grid__empty {
-  padding: 2rem 0;
-  text-align: center;
-  color: #4a5361;
 }

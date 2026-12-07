@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import useFetch from "../hooks/useFetch";
 import { ALL_COUNTRIES_URL } from "../api/countries";
-import { getDisplayName, normalize } from "../utils/country";
+import { getDisplayName, isCountry, normalize } from "../utils/country";
 import SearchFilters from "../components/SearchFilters";
 import CountryGrid from "../components/CountryGrid";
 import BoutonVisite from "../components/BoutonVisite.jsx";
@@ -11,18 +11,19 @@ export default function Explorer({ codesVisites = [], basculerVisite }) {
   const { data, loading, error } = useFetch(ALL_COUNTRIES_URL);
   const [search, setSearch] = useState("");
   const [region, setRegion] = useState("");
-  const catalogueInvalide = !loading && !error && !Array.isArray(data);
 
   // Liste triée A→Z, calculée une seule fois après le chargement
   const countries = useMemo(
     () =>
       Array.isArray(data)
-        ? [...data].sort((a, b) =>
+        ? data.filter(isCountry).sort((a, b) =>
             getDisplayName(a).localeCompare(getDisplayName(b), "fr")
           )
         : [],
     [data]
   );
+  const catalogueInvalide = !loading && !error
+    && (!Array.isArray(data) || (data.length > 0 && countries.length === 0));
 
   // Filtrage local : instantané, sans nouvel appel à l'API
   const results = useMemo(() => {

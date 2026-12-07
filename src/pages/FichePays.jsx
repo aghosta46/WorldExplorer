@@ -1,8 +1,11 @@
 import { Link, useParams } from 'react-router'
 import { REST_COUNTRIES_BASE_URL } from '../api/countries.js'
 import BoutonVisite from '../components/BoutonVisite.jsx'
+import Convertisseur from '../components/Convertisseur.jsx'
+import CouverturePays from '../components/CouverturePays.jsx'
+import MeteoCapitale from '../components/MeteoCapitale.jsx'
 import useFetch from '../hooks/useFetch.js'
-import { getDisplayName, regionLabel } from '../utils/country.js'
+import { formatPopulation, getDisplayName, isCountry, regionLabel } from '../utils/country.js'
 
 export default function FichePays(props) {
   const { code } = useParams()
@@ -17,33 +20,39 @@ function DetailsPays({ code, codesVisites = [], basculerVisite }) {
 
   if (loading) return <p role="status">Chargement du pays…</p>
 
-  if (error || !pays?.cca3 || !pays.name?.common) {
+  if (error || !isCountry(pays) || pays.cca3 !== code?.toUpperCase()) {
     return (
-      <section>
-        <p role="alert">Impossible de charger le pays.</p>
-        <Link to="/pays">Retour à Explorer</Link>
+      <section className="carnet-message">
+        <h1>{!codeValide || error === 'Erreur 404' ? 'Pays introuvable' : 'Impossible de charger le pays'}</h1>
+        <Link className="bouton-secondaire" to="/pays">Retour à Explorer</Link>
       </section>
     )
   }
 
   const nom = getDisplayName(pays)
   const drapeau = pays.flags?.svg ?? pays.flags?.png
+  const nomOfficiel = pays.translations?.fra?.official ?? pays.name.official
   const details = [
-    ['Nom officiel', pays.translations?.fra?.official ?? pays.name.official],
-    ['Capitale', pays.capital?.join(', ')],
+    ['Capitale', Array.isArray(pays.capital) ? pays.capital.join(', ') : null],
     ['Région', regionLabel(pays.region)],
-    ['Population', pays.population?.toLocaleString('fr-FR')],
-    ['Superficie', pays.area == null ? null : `${pays.area.toLocaleString('fr-FR')} km²`],
+    ['Population', formatPopulation(pays.population)],
+    ['Superficie', Number.isFinite(pays.area) ? `${pays.area.toLocaleString('fr-FR')} km²` : null],
     ['Langues', Object.values(pays.languages ?? {}).join(', ')],
-    ['Monnaies', Object.values(pays.currencies ?? {}).map(({ name }) => name).join(', ')],
-    ['Pays frontaliers', pays.borders?.join(', ')],
+    ['Monnaies', Object.values(pays.currencies ?? {}).map((devise) => devise?.name).filter(Boolean).join(', ')],
+    ['Pays frontaliers', Array.isArray(pays.borders) ? pays.borders.join(', ') : null],
   ]
 
   return (
     <section className="fiche-pays">
-      <Link to="/pays">← Retour à Explorer</Link>
-      <h1>{nom}</h1>
-      {drapeau && <img src={drapeau} alt={`Drapeau : ${nom}`} width="240" />}
+      <Link className="fiche-pays__retour" to="/pays">← Retour à Explorer</Link>
+      <CouverturePays code={pays.cca3} nom={nom} drapeau={drapeau} />
+      <div className="fiche-pays__identite">
+        <p>{nomOfficiel || nom}</p>
+        <BoutonVisite
+          estVisite={codesVisites.includes(pays.cca3)}
+          onClick={() => basculerVisite(pays.cca3)}
+        />
+      </div>
       <dl>
         {details.map(([label, valeur]) => (
           <div key={label}>
@@ -52,10 +61,10 @@ function DetailsPays({ code, codesVisites = [], basculerVisite }) {
           </div>
         ))}
       </dl>
-      <BoutonVisite
-        estVisite={codesVisites.includes(pays.cca3)}
-        onClick={() => basculerVisite(pays.cca3)}
-      />
+      <div className="fiche-pays__services">
+        <MeteoCapitale capitale={Array.isArray(pays.capital) ? pays.capital[0] : null} coordonnees={pays.capitalInfo?.latlng} />
+        <Convertisseur devises={pays.currencies} />
+      </div>
     </section>
   )
 }
