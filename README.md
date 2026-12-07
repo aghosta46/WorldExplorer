@@ -2,11 +2,15 @@
 
 WorldExplorer est une application React réalisée à l’ECE Paris. Elle permet de rechercher des pays, de filtrer par région, de consulter une fiche et de garder un carnet des pays visités. Le carnet est enregistré dans le navigateur et reste disponible après rechargement.
 
+Le projet utilise React, React Router, Vite, JavaScript et CSS. Le catalogue et le carnet affichent les photos en couleur dans une interface noir et blanc. Le thème clair ou sombre suit le système au premier chargement et peut être réglé depuis le menu.
+
 ## Équipe
 
 - **Amine ABOUTITE** — navigation, accueil, 404, carnet et intégration.
 - **Brahim NAIT MOHAND** — explorateur, recherche, filtre, cartes, grille et hook `useFetch`.
 - **Yassine NASR** — fiche de pays, système de visites et sauvegarde du carnet.
+
+La [répartition du travail](docs/repartition-du-travail.md) donne les commits de référence et précise le rôle de l’assistance IA.
 
 ## Lancer le projet
 
@@ -18,6 +22,26 @@ npm run dev
 ```
 
 Ouvrir l’adresse affichée dans le terminal. Pour vérifier le lint et générer le build de production, lancer `npm run lint` et `npm run build`.
+
+## Routes
+
+| Route | Écran |
+| --- | --- |
+| `/` | Accueil, carte du monde et compteur |
+| `/pays` | Catalogue, recherche et filtre par région |
+| `/pays/:code` | Fiche avec données, météo, conversion et action de visite |
+| `/visites` | Carnet avec carte, compteur et retrait des visites |
+| Toute autre URL | Page introuvable avec retour à l’accueil |
+
+Voir le [tableau des routes](docs/tableau-des-routes.md) et l’[arbre des composants](docs/arbre-des-composants.md).
+
+## Organisation
+
+- `src/pages` contient les écrans et `src/components` les éléments réutilisables.
+- `src/hooks` gère les requêtes et l’état du carnet. `src/api` expose les URL et le chargement des taux.
+- `src/data` contient les formes de la carte et les crédits photo. `src/assets` contient le logo, le bandeau et les six couvertures locales.
+
+Le navigateur conserve les codes pays dans `localStorage.codesVisites` et la préférence de thème dans `localStorage["worldexplorer.theme"]`. L’état React partagé dans `App` met à jour le compteur et la carte dès qu’une visite est cochée. Voir l’[architecture](docs/architecture.md).
 
 ## Données
 
@@ -32,7 +56,7 @@ Les appels partent du navigateur uniquement sur les fiches concernées. Ces deux
 
 ### Couvertures des fiches
 
-Les six photos ont été récupérées avec [l’API MediaWiki de Wikimedia Commons](https://www.mediawiki.org/wiki/API:Imageinfo) (`prop=imageinfo`, `iiprop=url|size|extmetadata`). Les fichiers dans [les couvertures WebP](src/assets/couvertures) ont été redimensionnés et convertis, puis recadrés à l’affichage. La fiche indique l’auteur, le fichier original et la licence. Les versions WebP sous CC BY-SA conservent la licence de la photo d’origine.
+Les 250 crédits se consultent sur les fiches pays. Les 244 références distantes figurent dans [le registre Commons](src/data/photosCommons.json). Les métadonnées et miniatures ont été vérifiées avec [l’API MediaWiki de Wikimedia Commons](https://www.mediawiki.org/wiki/API:Imageinfo) (`prop=imageinfo`, `iiprop=url|size|extmetadata`). Le catalogue et le carnet activent le chargement différé et utilisent les miniatures disponibles. Le drapeau sert de repli. Les [six couvertures WebP](src/assets/couvertures) sont stockées dans le dépôt. La fiche indique l’auteur, le fichier original et la licence. Les versions WebP sous CC BY-SA conservent la licence de la photo d’origine.
 
 | Pays | Lieu et fichier original | Auteur | Licence |
 | --- | --- | --- | --- |
@@ -45,8 +69,8 @@ Les six photos ont été récupérées avec [l’API MediaWiki de Wikimedia Comm
 
 ## Version en ligne
 
-[Ouvrir WorldExplorer](https://worldexplorer-pi.vercel.app/) · [Voir la fiche du Japon](https://worldexplorer-pi.vercel.app/pays/JPN)
+[Dépôt GitHub](https://github.com/aghosta46/WorldExplorer) · [Ouvrir WorldExplorer](https://worldexplorer-pi.vercel.app/) · [Voir la fiche du Japon](https://worldexplorer-pi.vercel.app/pays/JPN)
 
-La version publique utilise le build Vite de la branche `main`. Les URLs des fiches s’ouvrent directement et restent accessibles après rechargement grâce à la réécriture configurée dans `vercel.json`.
+La réécriture de `vercel.json` permet à React Router de traiter les liens directs et les actualisations.
 
-[Fiche de lancement](docs/fiche-lancement.md) · [Maquettes](docs/maquettes/)
+[Fiche de lancement](docs/fiche-lancement.md) · [Conformité au sujet](docs/conformite-sujet.md) · [Résultats des tests](docs/rapport-tests.md) · [Maquettes initiales](docs/maquettes/) · [Captures du build](docs/captures-finales.md) · [Soutenance](docs/soutenance/presentation-projet.md)

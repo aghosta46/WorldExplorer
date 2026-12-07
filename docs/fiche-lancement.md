@@ -31,7 +31,11 @@ main.jsx
             │   ├── Explorer
             │   │   ├── SearchFilters
             │   │   └── CountryGrid → CountryCard → BoutonVisite
-            │   ├── FichePays → BoutonVisite
+            │   ├── FichePays
+            │   │   ├── CouverturePays
+            │   │   ├── BoutonVisite
+            │   │   ├── MeteoCapitale
+            │   │   └── Convertisseur
             │   ├── PaysVisites
             │   │   ├── NombreVisites
             │   │   ├── CarteMonde
@@ -43,3 +47,5 @@ main.jsx
 `App` utilise `useVisites` pour partager le carnet entre les routes et le conserver dans `localStorage`. `Explorer` et `FichePays` chargent leurs données avec `useFetch`. `PaysVisites` charge les informations du carnet avec `usePaysDuCarnet`. Sur la 404, le même layout s’affiche sans lien de navigation actif.
 
 Les [maquettes ordinateur et mobile](maquettes/) couvrent les cinq écrans et les deux états du carnet.
+
+Voir les versions détaillées du [tableau des routes](tableau-des-routes.md), de l’[arbre des composants](arbre-des-composants.md) et de la [conformité au sujet](conformite-sujet.md).
