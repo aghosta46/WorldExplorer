@@ -438,27 +438,100 @@ select:focus-visible {
   text-underline-offset: 0.2em;
 }
 
-.fiche-pays__entete {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(9rem, 17rem);
-  align-items: center;
-  gap: clamp(1.5rem, 6vw, 4rem);
+.fiche-pays__photo {
+  margin: 0;
+}
+
+.fiche-pays__couverture {
   padding: clamp(1.35rem, 5vw, 3.5rem);
   border-radius: 1.4rem;
   background: var(--vert-clair);
 }
 
-.fiche-pays__nom-officiel {
-  margin: 0.75rem 0 1rem;
-  color: var(--texte-secondaire);
+.fiche-pays__couverture--drapeau {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 17rem);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 3.5rem);
 }
 
-.fiche-pays__entete img {
+.fiche-pays__couverture--drapeau img {
   width: 100%;
   max-height: 12rem;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 5px 10px rgb(23 46 42 / 12%));
+}
+
+.fiche-pays__couverture--photo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(16rem, 35vw, 27rem);
+  overflow: hidden;
+  background: var(--vert-fonce);
+  color: var(--surface);
+}
+
+.fiche-pays__couverture--photo img,
+.fiche-pays__couverture--photo::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.fiche-pays__couverture--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--position-photo, center);
+}
+
+.fiche-pays__couverture--photo::after {
+  content: '';
+  background: linear-gradient(0deg, rgb(9 29 24 / 96%), rgb(9 29 24 / 77%) 36%, transparent 76%);
+}
+
+.fiche-pays__couverture--photo h1 {
+  text-shadow: 0 2px 6px var(--vert-fonce);
+}
+
+.couverture-dza {
+  --position-photo: 63% 65%;
+}
+
+.fiche-pays__credits {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem 0.3rem 0;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+
+.fiche-pays__credits span:first-child {
+  color: var(--encre);
+  font-weight: 650;
+}
+
+.fiche-pays__credits a,
+.fiche-service__source a {
+  color: var(--vert-fonce);
+  text-underline-offset: 0.18em;
+}
+
+.fiche-pays__identite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.fiche-pays__identite p {
+  margin: 0;
+  color: var(--texte-secondaire);
 }
 
 .fiche-pays dl {
@@ -486,6 +559,80 @@ select:focus-visible {
   font-size: 1.05rem;
   font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+.fiche-pays__services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+}
+
+.fiche-service {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 1px solid var(--bordure);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--ombre);
+  overflow-wrap: anywhere;
+}
+
+.fiche-service h2 {
+  margin: 0;
+  color: var(--vert-fonce);
+  font-family: var(--titre);
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+}
+
+.fiche-service p {
+  margin: 0;
+}
+
+.fiche-service .fiche-service__valeur {
+  margin-bottom: 0.3rem;
+  color: var(--vert-fonce);
+  font-family: var(--titre);
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.fiche-service .fiche-service__source {
+  margin-top: auto;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+
+.convertisseur__champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.65rem;
+}
+
+.convertisseur__champs label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.convertisseur__champs :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--texte-secondaire);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--encre);
+  font: inherit;
+  font-size: 1rem;
 }
 
 .site-content:has(.page-introuvable) {
@@ -545,13 +692,22 @@ select:focus-visible {
 
   .accueil-apercus,
   .carnet-bandeau,
-  .fiche-pays__entete {
+  .fiche-pays__couverture--drapeau,
+  .fiche-pays__services {
     grid-template-columns: 1fr;
   }
 
-  .fiche-pays__entete img {
+  .fiche-pays__couverture--drapeau img {
     width: min(70%, 11rem);
     justify-self: start;
+  }
+
+  .couverture-jpn {
+    --position-photo: 56% center;
+  }
+
+  .couverture-fra {
+    --position-photo: 32% center;
   }
 
   .fiche-pays dl {

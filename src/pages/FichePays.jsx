@@ -1,6 +1,9 @@
 import { Link, useParams } from 'react-router'
 import { REST_COUNTRIES_BASE_URL } from '../api/countries.js'
 import BoutonVisite from '../components/BoutonVisite.jsx'
+import Convertisseur from '../components/Convertisseur.jsx'
+import CouverturePays from '../components/CouverturePays.jsx'
+import MeteoCapitale from '../components/MeteoCapitale.jsx'
 import useFetch from '../hooks/useFetch.js'
 import { getDisplayName, regionLabel } from '../utils/country.js'
 
@@ -42,16 +45,13 @@ function DetailsPays({ code, codesVisites = [], basculerVisite }) {
   return (
     <section className="fiche-pays">
       <Link className="fiche-pays__retour" to="/pays">← Retour à Explorer</Link>
-      <div className="fiche-pays__entete">
-        <div>
-          <h1>{nom}</h1>
-          <p className="fiche-pays__nom-officiel">{nomOfficiel || nom}</p>
-          <BoutonVisite
-            estVisite={codesVisites.includes(pays.cca3)}
-            onClick={() => basculerVisite(pays.cca3)}
-          />
-        </div>
-        {drapeau && <img src={drapeau} alt={`Drapeau : ${nom}`} width="240" />}
+      <CouverturePays code={pays.cca3} nom={nom} drapeau={drapeau} />
+      <div className="fiche-pays__identite">
+        <p>{nomOfficiel || nom}</p>
+        <BoutonVisite
+          estVisite={codesVisites.includes(pays.cca3)}
+          onClick={() => basculerVisite(pays.cca3)}
+        />
       </div>
       <dl>
         {details.map(([label, valeur]) => (
@@ -61,6 +61,10 @@ function DetailsPays({ code, codesVisites = [], basculerVisite }) {
           </div>
         ))}
       </dl>
+      <div className="fiche-pays__services">
+        <MeteoCapitale capitale={pays.capital?.[0]} coordonnees={pays.capitalInfo?.latlng} />
+        <Convertisseur devises={pays.currencies} />
+      </div>
     </section>
   )
 }
