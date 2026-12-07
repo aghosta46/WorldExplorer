@@ -1,18 +1,36 @@
 :root {
   font-family: system-ui, sans-serif;
-  color: #172e2a;
-  background: #f7f5ed;
-  --papier: #f7f5ed;
-  --surface: #fffdf8;
-  --encre: #172e2a;
-  --texte-secondaire: #4a6059;
-  --vert: #164b40;
-  --vert-fonce: #103c33;
-  --vert-clair: #e4eee6;
-  --bordure: #d7dfd4;
-  --ambre: #f0bf74;
-  --ombre: 0 12px 30px rgb(23 46 42 / 7%);
+  color-scheme: light;
+  color: var(--encre);
+  background: var(--papier);
+  --papier: #fafafa;
+  --surface: #fff;
+  --encre: #101010;
+  --texte-secondaire: #535353;
+  --fond-discret: #eee;
+  --bordure: #dadada;
+  --bordure-forte: #737373;
+  --fond-photo: #101010;
+  --sur-photo: #fff;
+  --fond-erreur: #faeae3;
+  --texte-erreur: #672a1c;
+  --zone-carte: #aaa;
+  --ombre: 0 12px 30px rgb(0 0 0 / 8%);
   --titre: Georgia, 'Times New Roman', serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --papier: #0c0c0c;
+  --surface: #181818;
+  --encre: #fafafa;
+  --texte-secondaire: #bdbdbd;
+  --fond-discret: #292929;
+  --bordure: #414141;
+  --bordure-forte: #919191;
+  --fond-erreur: #422321;
+  --texte-erreur: #ffc0b7;
+  --zone-carte: #717171;
 }
 
 *, *::before, *::after {
@@ -34,7 +52,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #22735f;
+  outline: 3px solid var(--encre);
   outline-offset: 3px;
 }
 
@@ -71,11 +89,48 @@ select:focus-visible {
 
 .site-brand img {
   box-sizing: content-box;
-  width: 1.35rem;
-  height: 1.35rem;
-  padding: 0.55rem;
-  border-radius: 0.75rem;
-  background: var(--vert-clair);
+  width: 2rem;
+  height: 2rem;
+}
+
+[data-theme='dark'] .site-brand img {
+  filter: invert();
+}
+
+.lien-contenu {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  left: 1rem;
+  padding: 0.65rem 1rem;
+  background: var(--surface);
+  color: var(--encre);
+}
+
+.lien-contenu:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--bordure-forte);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.theme:hover {
+  background: var(--fond-discret);
+}
+
+.theme svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 .site-nav {
@@ -96,10 +151,14 @@ select:focus-visible {
   font-weight: 650;
 }
 
-.site-nav a[aria-current='page'],
 .site-nav a:hover {
-  background: var(--vert-clair);
-  color: var(--vert-fonce);
+  background: var(--fond-discret);
+  color: var(--encre);
+}
+
+.site-nav a[aria-current='page'] {
+  background: var(--encre);
+  color: var(--papier);
 }
 
 .site-content {
@@ -133,22 +192,22 @@ select:focus-visible {
 }
 
 .bouton-principal {
-  background: var(--vert);
-  color: #fff;
+  background: var(--encre);
+  color: var(--papier);
 }
 
 .bouton-principal:hover {
-  background: var(--vert-fonce);
+  background: var(--texte-secondaire);
 }
 
 .bouton-secondaire {
-  border-color: #b7c8bb;
+  border-color: var(--bordure-forte);
   background: var(--surface);
-  color: var(--vert-fonce);
+  color: var(--encre);
 }
 
 .bouton-secondaire:hover {
-  background: var(--vert-clair);
+  background: var(--fond-discret);
 }
 
 .accueil-bandeau {
@@ -160,7 +219,7 @@ select:focus-visible {
   padding: clamp(1.5rem, 6vw, 5.25rem);
   overflow: hidden;
   border-radius: clamp(1.15rem, 3vw, 2rem);
-  background: var(--vert-fonce);
+  background: var(--fond-photo);
   color: #fff;
 }
 
@@ -181,7 +240,7 @@ select:focus-visible {
 .accueil-bandeau::before {
   z-index: -1;
   content: '';
-  background: linear-gradient(90deg, rgb(9 29 24 / 96%), rgb(9 29 24 / 76%) 36%, rgb(9 29 24 / 15%) 76%);
+  background: linear-gradient(90deg, rgb(0 0 0 / 96%), rgb(0 0 0 / 76%) 36%, rgb(0 0 0 / 15%) 76%);
 }
 
 .accueil-bandeau h1,
@@ -202,30 +261,30 @@ select:focus-visible {
 
 .accueil-bandeau h1 em {
   display: block;
-  color: var(--ambre);
+  color: var(--sur-photo);
   font-weight: inherit;
 }
 
 .accueil-bandeau p {
   max-width: 39ch;
   margin: 1.35rem 0 1.65rem;
-  color: #f3f3e9;
+  color: #f3f3f3;
   font-size: clamp(1rem, 1.5vw, 1.18rem);
 }
 
 .accueil-bandeau .bouton-principal {
   min-height: 3.25rem;
-  background: var(--ambre);
-  color: #2b261b;
+  background: var(--sur-photo);
+  color: var(--fond-photo);
 }
 
 .accueil-bandeau .bouton-principal:hover {
-  background: #ffd594;
+  background: #dadada;
 }
 
 .accueil-bandeau .bouton-principal:focus-visible,
 .apercu-carnet a:focus-visible {
-  outline-color: var(--ambre);
+  outline-color: var(--sur-photo);
 }
 
 .accueil-apercus {
@@ -252,7 +311,7 @@ select:focus-visible {
 }
 
 .accueil-apercus__carte {
-  background: var(--vert-clair);
+  background: var(--fond-discret);
 }
 
 .accueil-apercus__carte .carte-monde {
@@ -267,13 +326,13 @@ select:focus-visible {
   align-items: flex-start;
   justify-content: center;
   gap: 0.75rem;
-  background: var(--vert-fonce);
-  color: #fffdf8;
+  background: var(--fond-photo);
+  color: var(--sur-photo);
 }
 
 .apercu-carnet svg,
 .apercu-carnet a {
-  color: var(--ambre);
+  color: var(--sur-photo);
 }
 
 .apercu-carnet svg {
@@ -291,7 +350,7 @@ select:focus-visible {
 }
 
 .apercu-carnet .nombre-visites {
-  color: #e1ece0;
+  color: #dedede;
 }
 
 .nombre-visites {
@@ -305,18 +364,18 @@ select:focus-visible {
 }
 
 .carte-monde__zone {
-  fill: #b1c6b6;
-  stroke: #eef4ea;
+  fill: var(--zone-carte);
+  stroke: var(--fond-discret);
   stroke-width: 0.33;
 }
 
 .carte-monde--accueil .carte-monde__zone {
-  fill: #7c9f8c;
-  stroke: #e4eee6;
+  fill: var(--zone-carte);
+  stroke: var(--fond-discret);
 }
 
 .carte-monde .est-visitee {
-  fill: #216853;
+  fill: var(--encre);
 }
 
 .carte-monde__repere {
@@ -344,11 +403,11 @@ select:focus-visible {
   margin-bottom: 1.35rem;
   padding: clamp(1.25rem, 4vw, 3rem);
   border-radius: 1.4rem;
-  background: var(--vert-clair);
+  background: var(--fond-discret);
 }
 
 .carnet-bandeau .nombre-visites {
-  color: var(--vert-fonce);
+  color: var(--encre);
   font-family: var(--titre);
   font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.1;
@@ -393,11 +452,23 @@ select:focus-visible {
   text-underline-offset: 0.2em;
 }
 
-.carte-carnet__fiche img {
+.image-pays {
   display: block;
   width: 100%;
-  height: 2.5rem;
+  background: var(--fond-discret);
+}
+
+.image-pays--photo {
+  object-fit: cover;
+}
+
+.image-pays--drapeau {
   object-fit: contain;
+}
+
+.carte-carnet__fiche .image-pays {
+  height: 2.5rem;
+  border-radius: 0.35rem;
 }
 
 .carte-carnet__fiche h2 {
@@ -415,10 +486,15 @@ select:focus-visible {
 .carnet-message,
 .country-grid__empty {
   padding: clamp(2rem, 7vw, 4rem) 1rem;
-  border: 1px dashed #bbccbc;
+  border: 1px dashed var(--bordure-forte);
   border-radius: 1.25rem;
   background: var(--surface);
   text-align: center;
+}
+
+.carnet-message h1 {
+  margin: 0 0 1.25rem;
+  font: 400 clamp(1.7rem, 5vw, 2.8rem) var(--titre);
 }
 
 .carnet-vide p,
@@ -433,7 +509,7 @@ select:focus-visible {
   align-items: center;
   min-height: 2.75rem;
   margin-bottom: 0.7rem;
-  color: var(--vert-fonce);
+  color: var(--encre);
   font-weight: 650;
   text-underline-offset: 0.2em;
 }
@@ -445,7 +521,7 @@ select:focus-visible {
 .fiche-pays__couverture {
   padding: clamp(1.35rem, 5vw, 3.5rem);
   border-radius: 1.4rem;
-  background: var(--vert-clair);
+  background: var(--fond-discret);
 }
 
 .fiche-pays__couverture--drapeau {
@@ -460,7 +536,7 @@ select:focus-visible {
   max-height: 12rem;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 5px 10px rgb(23 46 42 / 12%));
+  filter: drop-shadow(0 5px 10px rgb(0 0 0 / 12%));
 }
 
 .fiche-pays__couverture--photo {
@@ -470,8 +546,8 @@ select:focus-visible {
   align-items: end;
   min-height: clamp(16rem, 35vw, 27rem);
   overflow: hidden;
-  background: var(--vert-fonce);
-  color: var(--surface);
+  background: var(--fond-photo);
+  color: var(--sur-photo);
 }
 
 .fiche-pays__couverture--photo img,
@@ -490,11 +566,11 @@ select:focus-visible {
 
 .fiche-pays__couverture--photo::after {
   content: '';
-  background: linear-gradient(0deg, rgb(9 29 24 / 96%), rgb(9 29 24 / 77%) 36%, transparent 76%);
+  background: linear-gradient(0deg, rgb(0 0 0 / 96%), rgb(0 0 0 / 77%) 36%, transparent 76%);
 }
 
 .fiche-pays__couverture--photo h1 {
-  text-shadow: 0 2px 6px var(--vert-fonce);
+  text-shadow: 0 2px 6px var(--fond-photo);
 }
 
 .couverture-dza {
@@ -516,7 +592,7 @@ select:focus-visible {
 
 .fiche-pays__credits a,
 .fiche-service__source a {
-  color: var(--vert-fonce);
+  color: var(--encre);
   text-underline-offset: 0.18em;
 }
 
@@ -583,7 +659,7 @@ select:focus-visible {
 
 .fiche-service h2 {
   margin: 0;
-  color: var(--vert-fonce);
+  color: var(--encre);
   font-family: var(--titre);
   font-size: clamp(1.45rem, 3vw, 1.85rem);
 }
@@ -594,7 +670,7 @@ select:focus-visible {
 
 .fiche-service .fiche-service__valeur {
   margin-bottom: 0.3rem;
-  color: var(--vert-fonce);
+  color: var(--encre);
   font-family: var(--titre);
   font-size: clamp(1.65rem, 4vw, 2.5rem);
   font-weight: 700;
@@ -647,12 +723,12 @@ select:focus-visible {
   width: 100%;
   padding: clamp(2.5rem, 10vw, 7rem) 1rem;
   border-radius: 1.5rem;
-  background: var(--vert-clair);
+  background: var(--fond-discret);
   text-align: center;
 }
 
 .page-introuvable h1 {
-  color: var(--vert-fonce);
+  color: var(--encre);
   font-size: clamp(6rem, 18vw, 11rem);
   line-height: 0.8;
 }
@@ -664,13 +740,14 @@ select:focus-visible {
 
 @media (max-width: 42rem) {
   .site-header {
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.35rem;
   }
 
   .site-nav {
-    width: 100%;
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 
   .site-nav a {
@@ -687,7 +764,7 @@ select:focus-visible {
   }
 
   .accueil-bandeau::before {
-    background: linear-gradient(0deg, rgb(9 29 24 / 97%), rgb(9 29 24 / 83%) 35%, rgb(9 29 24 / 17%) 100%);
+    background: linear-gradient(0deg, rgb(0 0 0 / 97%), rgb(0 0 0 / 83%) 35%, rgb(0 0 0 / 17%) 100%);
   }
 
   .accueil-apercus,

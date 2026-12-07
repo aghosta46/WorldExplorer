@@ -4,6 +4,7 @@ import france from '../assets/couvertures/FRA.webp'
 import italie from '../assets/couvertures/ITA.webp'
 import suisse from '../assets/couvertures/CHE.webp'
 import norvege from '../assets/couvertures/NOR.webp'
+import photosCommons from './photosCommons.json'
 
 const partageIdentique = {
   licence: 'CC BY-SA 4.0',
@@ -11,6 +12,7 @@ const partageIdentique = {
 }
 
 export const couverturesPays = {
+  ...photosCommons,
   JPN: {
     image: japon,
     alt: 'La pagode rouge Chūreitō surplombe la ville, avec le mont Fuji enneigé à l’arrière-plan.',
@@ -62,4 +64,9 @@ export const couverturesPays = {
     licence: 'CC BY 2.0',
     lienLicence: 'https://creativecommons.org/licenses/by/2.0/',
   },
+}
+
+export function variantesPhoto(photo) {
+  if (!photo.miniature) return undefined
+  return `${photo.miniature} ${photo.largeurMiniature}w, ${photo.image} ${photo.largeurImage}w`
 }

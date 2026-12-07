@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/src/assets/globe.svg" />
+    <meta name="description" content="Explorez les pays du monde et retrouvez vos voyages dans votre carnet." />
+    <script>
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      try {
+        const choix = localStorage.getItem('worldexplorer.theme')
+        if (choix === 'light' || choix === 'dark') theme = choix
+      } catch {
+        // Le choix du système reste disponible si le stockage est bloqué.
+      }
+      document.documentElement.dataset.theme = theme
+    </script>
     <title>WorldExplorer</title>
   </head>
   <body>

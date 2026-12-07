@@ -10,7 +10,7 @@
 
 .country-card:hover,
 .country-card:focus-within {
-  border-color: #8ca896;
+  border-color: var(--bordure-forte);
   box-shadow: var(--ombre);
 }
 
@@ -29,14 +29,13 @@
   text-underline-offset: 0.2em;
 }
 
-.country-card__flag {
-  display: block;
-  width: 100%;
+.country-card .image-pays {
   height: 8rem;
-  padding: 0.8rem;
-  object-fit: contain;
-  background: #eef2ea;
   border-bottom: 1px solid var(--bordure);
+}
+
+.country-card .image-pays--drapeau {
+  padding: 0.8rem;
 }
 
 .country-card__body {

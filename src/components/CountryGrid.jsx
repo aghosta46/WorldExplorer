@@ -2,7 +2,7 @@ import CountryCard from "./CountryCard";
 import "./CountryGrid.css";
 
 /**
- * Grille de cartes — réutilisée par Explorer ET par Mes pays visités.
+ * Grille des résultats d’Explorer.
  * Props :
  *  - countries    : tableau de pays
  *  - renderAction : (optionnel) fonction (country) => élément affiché sous la carte
