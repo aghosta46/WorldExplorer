@@ -9,7 +9,7 @@ export default function Accueil({ nombreVisites = 0, Compteur = NombreVisites })
       <section className="accueil-bandeau">
         <img className="accueil-bandeau__photo" src={lacAlpin} alt="" fetchPriority="high" />
         <div className="accueil-bandeau__texte">
-          <h1>Explorez les pays du monde</h1>
+          <h1>Explorez les pays <em>du monde.</em></h1>
           <p>Découvrez les pays et gardez une trace de ceux que vous avez visités.</p>
           <Link className="bouton-principal" to="/pays">
             Explorer les pays <span aria-hidden="true">→</span>
@@ -17,9 +17,10 @@ export default function Accueil({ nombreVisites = 0, Compteur = NombreVisites })
         </div>
       </section>
       <div className="accueil-apercus">
-        <div className="accueil-apercus__carte">
+        <section className="accueil-apercus__carte">
+          <h2>Carte du monde</h2>
           <CarteMonde accueil />
-        </div>
+        </section>
         <section className="apercu-carnet">
           <svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
             <rect x="10" y="5" width="31" height="38" rx="5" />
@@ -27,7 +28,7 @@ export default function Accueil({ nombreVisites = 0, Compteur = NombreVisites })
           </svg>
           <h2>Mon carnet</h2>
           <Compteur nombre={nombreVisites} />
-          <Link to="/visites">Voir mon carnet</Link>
+          <Link to="/visites">Voir mon carnet <span aria-hidden="true">→</span></Link>
         </section>
       </div>
     </div>

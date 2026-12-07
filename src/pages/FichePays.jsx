@@ -19,17 +19,17 @@ function DetailsPays({ code, codesVisites = [], basculerVisite }) {
 
   if (error || !pays?.cca3 || !pays.name?.common) {
     return (
-      <section>
+      <section className="carnet-message">
         <p role="alert">Impossible de charger le pays.</p>
-        <Link to="/pays">Retour à Explorer</Link>
+        <Link className="bouton-secondaire" to="/pays">Retour à Explorer</Link>
       </section>
     )
   }
 
   const nom = getDisplayName(pays)
   const drapeau = pays.flags?.svg ?? pays.flags?.png
+  const nomOfficiel = pays.translations?.fra?.official ?? pays.name.official
   const details = [
-    ['Nom officiel', pays.translations?.fra?.official ?? pays.name.official],
     ['Capitale', pays.capital?.join(', ')],
     ['Région', regionLabel(pays.region)],
     ['Population', pays.population?.toLocaleString('fr-FR')],
@@ -41,9 +41,18 @@ function DetailsPays({ code, codesVisites = [], basculerVisite }) {
 
   return (
     <section className="fiche-pays">
-      <Link to="/pays">← Retour à Explorer</Link>
-      <h1>{nom}</h1>
-      {drapeau && <img src={drapeau} alt={`Drapeau : ${nom}`} width="240" />}
+      <Link className="fiche-pays__retour" to="/pays">← Retour à Explorer</Link>
+      <div className="fiche-pays__entete">
+        <div>
+          <h1>{nom}</h1>
+          <p className="fiche-pays__nom-officiel">{nomOfficiel || nom}</p>
+          <BoutonVisite
+            estVisite={codesVisites.includes(pays.cca3)}
+            onClick={() => basculerVisite(pays.cca3)}
+          />
+        </div>
+        {drapeau && <img src={drapeau} alt={`Drapeau : ${nom}`} width="240" />}
+      </div>
       <dl>
         {details.map(([label, valeur]) => (
           <div key={label}>
@@ -52,10 +61,6 @@ function DetailsPays({ code, codesVisites = [], basculerVisite }) {
           </div>
         ))}
       </dl>
-      <BoutonVisite
-        estVisite={codesVisites.includes(pays.cca3)}
-        onClick={() => basculerVisite(pays.cca3)}
-      />
     </section>
   )
 }
