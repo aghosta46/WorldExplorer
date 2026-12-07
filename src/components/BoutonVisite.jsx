@@ -6,7 +6,7 @@ export default function BoutonVisite({
   return (
     <button
       type="button"
-      className="bouton-principal"
+      className={estVisite ? 'bouton-secondaire' : 'bouton-principal'}
       onClick={onClick}
     >
       {estVisite
